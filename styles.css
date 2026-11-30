@@ -3260,3 +3260,14 @@ a {
   .contact-layout { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
 }
+
+
+/* Selected projects: concise card copy and larger website previews */
+.project-shot { aspect-ratio: 4 / 3; }
+.project-body { padding: 15px clamp(13px, 1.7vw, 19px) 16px; }
+.project-title { margin-top: 10px; font-size: clamp(1.15rem, 1.65vw, 1.45rem); }
+.project-blurb { margin-top: 7px; font-size: .9rem; line-height: 1.45; }
+.project-stack-label { margin-top: 12px; }
+.project-stack { gap: 6px; margin-top: 7px; }
+.project-stack span { padding: 4px 8px; font-size: .74rem; }
+.project-domain { padding-top: 11px; font-size: .78rem; }
