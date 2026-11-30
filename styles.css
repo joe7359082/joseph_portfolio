@@ -3248,3 +3248,15 @@ a {
 .footer-edu a { color: inherit; text-decoration: none; }
 .footer-edu a:hover { color: #fff; }
 @media (max-width: 720px) { .skills-groups { grid-template-columns: 1fr; } .skills-group:last-child { grid-column: auto; } }
+
+
+/* Contact form layout and accessible submission states */
+.contact-layout { grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr); }
+.contact-layout > .contact-grid { align-content: start; }
+.contact-submit:disabled, #contact-submit:disabled { opacity: 0.65; cursor: wait; }
+#contact-submit[aria-busy="true"] { pointer-events: none; }
+.contact-honeypot { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+@media (max-width: 760px) {
+  .contact-layout { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+}

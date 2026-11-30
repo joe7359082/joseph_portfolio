@@ -148,6 +148,65 @@
     });
   }
 
+  /* Contact form: send in the background without opening an email app.
+     Configure data-recipient-email on #contact-form with the owner's inbox.
+     FormSubmit will ask the owner to verify that address on first use. */
+  var contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    var contactStatus = document.getElementById("contact-status");
+    var contactSubmit = document.getElementById("contact-submit");
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var recipient = (contactForm.getAttribute("data-recipient-email") || "").trim();
+      if (!recipient || recipient === "YOUR_EMAIL@example.com") {
+        if (contactStatus) {
+          contactStatus.textContent = "The contact form is ready. The site owner needs to add a destination email address before messages can be delivered.";
+        }
+        return;
+      }
+
+      if (contactSubmit) {
+        contactSubmit.disabled = true;
+        contactSubmit.setAttribute("aria-busy", "true");
+      }
+      if (contactStatus) {
+        contactStatus.textContent = "Sending your message...";
+      }
+
+      var payload = new FormData(contactForm);
+      payload.delete("_honey");
+      payload.set("_subject", "Portfolio contact: " + (payload.get("subject") || "New message"));
+      payload.set("_template", "table");
+
+      fetch("https://formsubmit.co/ajax/" + encodeURIComponent(recipient), {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: payload
+      })
+        .then(function (response) {
+          if (!response.ok) { throw new Error("Message service returned an error."); }
+          return response.json();
+        })
+        .then(function (result) {
+          if (result.success === "true" || result.success === true) {
+            contactForm.reset();
+            contactStatus.textContent = "Thanks! Your message has been sent successfully.";
+          } else {
+            throw new Error(result.message || "The message could not be sent.");
+          }
+        })
+        .catch(function () {
+          contactStatus.textContent = "Sorry, your message could not be sent right now. Please try again later or use the contact details beside this form.";
+        })
+        .finally(function () {
+          if (contactSubmit) {
+            contactSubmit.disabled = false;
+            contactSubmit.removeAttribute("aria-busy");
+          }
+        });
+    });
+  }
+
   /* Cursor spotlight on cards */
   if (finePointer) {
     Array.prototype.forEach.call(document.querySelectorAll(".spot"), function (card) {

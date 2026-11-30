@@ -576,7 +576,39 @@
           <p class="section-sub">Reach out about .NET, Azure, eCommerce, or agentic AI work.</p>
         </header>
 
-        <ul class="contact-grid is-wide">
+        <div class="contact-layout" data-reveal>
+          <form class="contact-form glass-card" id="contact-form" data-recipient-email="YOUR_EMAIL@example.com">
+            <h3>Send a Message</h3>
+            <p class="contact-form-lead">Have a project in mind? Send a message and I'll get back to you.</p>
+            <div class="form-row">
+              <label class="field">
+                <span>Your Name</span>
+                <input type="text" name="name" autocomplete="name" placeholder="John Smith" required maxlength="100">
+              </label>
+              <label class="field">
+                <span>Your Email</span>
+                <input type="email" name="email" autocomplete="email" placeholder="john@example.com" required maxlength="160">
+              </label>
+            </div>
+            <label class="field">
+              <span>Subject</span>
+              <input type="text" name="subject" placeholder="How can I help?" required maxlength="160">
+            </label>
+            <label class="field">
+              <span>Message</span>
+              <textarea name="message" placeholder="Tell me a little about your project..." required maxlength="5000"></textarea>
+            </label>
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="contact-honeypot">
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="contact-submit">
+                <span class="btn-snake" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                Send Message
+              </button>
+            </div>
+            <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <ul class="contact-grid is-wide">
           <li data-reveal style="--d: 0">
             <a class="contact-card glass-card spot" href="tel:+13057359082">
               <span class="contact-label">Phone</span>
@@ -595,7 +627,8 @@
               <span class="contact-value">Taytay, Calabarzon, Philippines</span>
             </div>
           </li>
-        </ul>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
