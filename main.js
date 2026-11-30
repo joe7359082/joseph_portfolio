@@ -91,6 +91,19 @@
   window.addEventListener("resize", onScroll);
   onScroll();
 
+  /* Subtle education-card emphasis as each item enters the reading area. */
+  var educationCards = Array.prototype.slice.call(document.querySelectorAll("#education .degree-card"));
+  if ("IntersectionObserver" in window && educationCards.length) {
+    var educationObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          educationCards.forEach(function (card) { card.classList.toggle("is-current", card === entry.target); });
+        }
+      });
+    }, { rootMargin: "-25% 0px -45% 0px", threshold: 0.1 });
+    educationCards.forEach(function (card) { educationObserver.observe(card); });
+  }
+
   /* Scroll reveal and count-up */
   function countUp(el) {
     var target = parseInt(el.getAttribute("data-count"), 10);
